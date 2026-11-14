@@ -197,9 +197,17 @@ p { margin: 0 0 1em; }
 .flow b { font-family: var(--f-display); font-size: 17px; }
 .flow span { font-family: var(--f-mono); font-size: 11.5px; opacity: .75; }
 
-.flow--mini { grid-template-columns: repeat(5, 1fr); margin: 18px 0 22px; }
-.flow--mini li { padding: 10px; align-items: center; text-align: center; }
+.flow--mini { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 18px 0 22px; }
+.flow--mini li { padding: 10px; align-items: center; text-align: center; min-width: 0; }
 .flow--mini b { font-size: 13.5px; }
+
+/* Narrow cards: wrap the 5-step flow into rows of 3 instead of spilling out of the card */
+.case { container-type: inline-size; }
+@container (max-width: 400px) {
+  .flow--mini { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  .flow--mini li { border-radius: 12px !important; }
+  .flow--mini li:nth-child(3)::after { display: none; }
+}
 
 .case-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
 .case-grid > * { grid-column: span 2; }
@@ -218,6 +226,7 @@ p { margin: 0 0 1em; }
 .case--outline { border: 2px solid var(--bone); }
 .case--outline:hover { box-shadow: 8px 8px 0 0 var(--lime); }
 .case--dark .ticks li b, .case--outline b { color: var(--lime); }
+.case--outline .flow li:last-child b { color: var(--ink); }
 .case--cream b { background: linear-gradient(transparent 60%, rgba(255,90,31,.35) 60%); }
 .case--cream .flow li { background: #fff; border-color: var(--ink); color: var(--ink); }
 .case--cream .flow li:last-child { background: var(--lime); }

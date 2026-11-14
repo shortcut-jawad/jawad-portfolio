@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -90,8 +90,8 @@
 <!-- ============ NUMBERS ============ -->
 <section class="numbers" aria-label="Impact in numbers">
   <div class="wrap numbers__grid">
-    <div class="stat"><b data-count="40" data-suffix="+">40+</b><span>tickets shipped to production at LAAM</span></div>
-    <div class="stat"><b data-count="200" data-suffix="+">200+</b><span>commits across 6 codebases</span></div>
+    <div class="stat"><b data-count="80" data-suffix="+">80+</b><span>pull requests merged to production at LAAM</span></div>
+    <div class="stat"><b data-count="600" data-suffix="+">600+</b><span>commits across 6 codebases</span></div>
     <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>silent production defects caught and fixed along the way</span></div>
     <div class="stat"><b data-count="95" data-suffix="%+">95%+</b><span>diff coverage on every pull request</span></div>
   </div>
@@ -109,7 +109,7 @@
     <!-- Case study 1 -->
     <article class="case case--flagship reveal">
       <div class="case__meta">
-        <span class="chip chip--lime">Flagship · 10 tickets · rolling out</span>
+        <span class="chip chip--lime">Flagship · 14 tickets · live</span>
         <span class="case__num">A</span>
       </div>
       <div class="case__body">
@@ -130,6 +130,8 @@
               <li>Admin availability settings behind a Statsig gate, plus a seller "offer Custom Size" option</li>
               <li>A seller measurements panel, a printable label, and audited corrections</li>
               <li>A "Needs your attention" homepage row and a listing tag for sellers</li>
+              <li>Measurement fields that follow each product's own size chart, and a way for sellers to enter measurements on orders that arrived without them, such as Shopify orders</li>
+              <li>Custom Size switched on per store, Custom Size-only products kept off LAAM and out of AI auto-approval, and a count of each product's Custom Size orders for sellers</li>
             </ul>
           </div>
         </div>
@@ -144,7 +146,7 @@
         </ol>
 
         <div class="case__foot">
-          <p class="impact"><i class="fas fa-bolt"></i> Built across 10 tickets and 4 services, including the warehouse integration, and caught and fixed <b>8 silent defects</b> on the way.</p>
+          <p class="impact"><i class="fas fa-bolt"></i> Built across 14 tickets and 33 pull requests in 4 repos, including the warehouse integration, and caught and fixed <b>8 silent defects</b> on the way.</p>
           <ul class="tags"><li>Nuxt 3</li><li>Go · Gin</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li><li>Statsig</li><li>Vitest</li><li>Pytest</li></ul>
         </div>
       </div>
@@ -152,8 +154,26 @@
 
     <div class="case-grid">
       <!-- Case study B -->
+      <article class="case case--outline reveal">
+        <div class="case__meta"><span class="chip chip--lime">Payments · Payouts</span><span class="case__num">B</span></div>
+        <h3 class="case__title">Paying creators, not just sellers</h3>
+        <p>LAAM's affiliate creators earned commission but had no way to withdraw it. I built the payout path in Zariya, the wallet service: creators withdraw their earnings to a bank account through Pocket Money, or take them as LAAM reward points.</p>
+        <ol class="flow flow--mini">
+          <li><b>Earn</b></li><li><b>Wallet</b></li><li><b>Withdraw</b></li><li><b>Rate</b></li><li><b>Pocket / Points</b></li>
+        </ol>
+        <ul class="ticks">
+          <li>One credit endpoint for seller and creator wallets, with a test proving a seller and a creator with the same ID <b>never share a wallet</b></li>
+          <li>A Pocket Money API client and payout adapter. The rate comes through the pricing service, so a withdrawal converts at one rate end to end</li>
+          <li>Withdrawal as reward points, behind an off-by-default switch, only to the creator's own account, and safe to resend</li>
+          <li>Fixed a wallet-lock bug that could let <b>one balance be spent twice</b></li>
+          <li>Split one large pull request into a stack of 6 reviewable ones, ordered for merge</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Pocket Money</li><li>PostgreSQL</li><li>Alembic</li><li>Infra as code</li><li>Pytest</li></ul>
+      </article>
+
+      <!-- Case study C -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--orange">Messaging infra</span><span class="case__num">B</span></div>
+        <div class="case__meta"><span class="chip chip--orange">Messaging infra</span><span class="case__num">C</span></div>
         <h3 class="case__title">International SMS routing</h3>
         <p>I rebuilt how the Notify service picks an SMS provider. It now routes by destination country: Pakistani numbers stay on local providers and everything else goes to Telnyx. Each brand gets its own profile and sender, and Twilio was retired across both services.</p>
         <ol class="flow flow--mini">
@@ -171,7 +191,7 @@
 
       <!-- Case study C -->
       <article class="case case--cream reveal">
-        <div class="case__meta"><span class="chip chip--ink">Payments · Stripe</span><span class="case__num">C</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Payments · Stripe</span><span class="case__num">D</span></div>
         <h3 class="case__title">Chargebacks that stop the bleeding</h3>
         <p>When a card dispute came in, the items kept moving through fulfilment, so LAAM could ship a garment <b>and</b> lose the money. Now the payments service forwards each dispute's status and whether the full charge was pulled, and the orders service cancels whatever hasn't shipped.</p>
         <ol class="flow flow--mini">
@@ -188,7 +208,7 @@
 
       <!-- Case study D -->
       <article class="case case--lime reveal">
-        <div class="case__meta"><span class="chip chip--ink">Auth · Growth</span><span class="case__num">D</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Auth · Growth</span><span class="case__num">E</span></div>
         <h3 class="case__title">Log in from anywhere</h3>
         <p>laam.com only accepted Pakistani phone numbers. I added international phone login with the country pre-selected from the visitor's IP. Non-PK numbers get their OTP over WhatsApp, which matches the app.</p>
         <ul class="ticks">
@@ -200,7 +220,7 @@
 
       <!-- Case study E -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--lime">Customers · Analytics</span><span class="case__num">E</span></div>
+        <div class="case__meta"><span class="chip chip--lime">Customers · Analytics</span><span class="case__num">F</span></div>
         <h3 class="case__title">High-value customer management</h3>
         <p>I built the seller-app portal for LAAM's high-value customers. Staff can add customers by email or phone under a new <code>hvc:create</code> permission. The page has summary cards, Net Sales computed by the same rules as Analytics, date presets, CSV export and remove. When the business team questioned the totals, I reconciled them against Metabase.</p>
         <ul class="tags"><li>Vue 3</li><li>FastAPI</li><li>RBAC</li><li>PostgreSQL</li><li>CSV</li></ul>
@@ -208,7 +228,7 @@
 
       <!-- Case study F -->
       <article class="case case--cream reveal">
-        <div class="case__meta"><span class="chip chip--ink">Finance & seller trust</span><span class="case__num">F</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Finance & seller trust</span><span class="case__num">G</span></div>
         <h3 class="case__title">Money that adds up</h3>
         <p>Finance Ops couldn't search adjustments by order number, and nothing showed that an item had already been adjusted, so double adjustments slipped through. I closed that gap on both the frontend and the quaestor service.</p>
         <ul class="ticks">
@@ -220,7 +240,7 @@
 
       <!-- Case study G -->
       <article class="case case--outline reveal">
-        <div class="case__meta"><span class="chip chip--orange">Customer identity</span><span class="case__num">G</span></div>
+        <div class="case__meta"><span class="chip chip--orange">Customer identity</span><span class="case__num">H</span></div>
         <h3 class="case__title">No orphaned orders</h3>
         <p>Orders placed without an email never showed up on the customer's profile. I linked them by a normalised phone number, picked the right address per order, failed closed when a phone number wasn't usable, and added a phone-only lookup for guest orders.</p>
         <ul class="tags"><li>Python</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>Pytest</li></ul>
@@ -228,7 +248,7 @@
 
       <!-- Case study H -->
       <article class="case case--lime reveal">
-        <div class="case__meta"><span class="chip chip--ink">Access control</span><span class="case__num">H</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Access control</span><span class="case__num">I</span></div>
         <h3 class="case__title">Permission Manager (RBAC)</h3>
         <p>I built an admin screen for managing permission groups and roles, including which roles sellers are allowed to grant. On the backend I added the RBAC permission, a migration that backfills it for existing roles, and the gateway route that serves it. I also wrote the product doc and sequence diagrams for sign-off.</p>
         <ul class="tags"><li>Vue 3</li><li>Pinia</li><li>FastAPI</li><li>Alembic</li><li>Apache APISIX</li></ul>
@@ -236,10 +256,35 @@
 
       <!-- Case study I -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--lime">Search</span><span class="case__num">I</span></div>
+        <div class="case__meta"><span class="chip chip--lime">Search</span><span class="case__num">J</span></div>
         <h3 class="case__title">Search you can trust</h3>
         <p>Price sorting counted variants that were already sold out, so "lowest price" wasn't always a price anyone could buy at. I traced it to the Elasticsearch pricing, and in the Go search service I kept sold-out items in price order at the end of the results.</p>
         <ul class="tags"><li>Go</li><li>Elasticsearch</li><li>Nuxt 3</li></ul>
+      </article>
+
+      <!-- Case study K -->
+      <article class="case case--cream reveal">
+        <div class="case__meta"><span class="chip chip--ink">Customer comms</span><span class="case__num">K</span></div>
+        <h3 class="case__title">International Shipment Advisory</h3>
+        <p>Support had no way to warn international customers about their parcels in one go. Now an agent picks parcels on the admin order page and LAAM emails each customer about <b>their own shipment</b>.</p>
+        <ul class="ticks">
+          <li>Gated behind its own permission, granted to each support agent</li>
+          <li>Shipped with the proposal doc and a flow diagram for sign-off</li>
+        </ul>
+        <ul class="tags"><li>Nuxt 3</li><li>FastAPI</li><li>RBAC</li><li>Email</li></ul>
+      </article>
+
+      <!-- Case study L -->
+      <article class="case case--lime reveal">
+        <div class="case__meta"><span class="chip chip--ink">Catalogue · Search</span><span class="case__num">L</span></div>
+        <h3 class="case__title">No sold-out products on listings</h3>
+        <p>Out-of-stock products kept turning up in random spots on LAAM's listing pages, because saving a product didn't recalculate whether it could still be sold. I fixed the product and rule saves, then rewrote the stock fields for every LAAM product.</p>
+        <ul class="ticks">
+          <li>Re-resolved <b>404,616 products</b> in Elasticsearch in 18 minutes, with 0 failures</li>
+          <li>A parity check on the two stock fields went from 3 mismatches to 1</li>
+          <li>Caught and fixed a startup crash the change caused in the shared-library images</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Elasticsearch</li><li>PostgreSQL</li><li>Pants</li></ul>
       </article>
     </div>
 
@@ -255,7 +300,7 @@
         <li><b>Platform hygiene</b><span>Security headers, a CMS cache-key fix, a fix for video-player stalls, and a Docker image-packaging check that runs under Pants.</span></li>
         <li><b>Seller ledger</b><span>A cleaner Payout view for sellers, with the misleading status removed.</span></li>
         <li><b>Infrastructure &amp; releases</b><span>Config and secrets for Notify and Custom Size in the infrastructure-as-code repo, branch deploys to staging, and post-deploy checks against production logs.</span></li>
-        <li><b>Code review</b><span>I review teammates' search and CI pull requests. I rewrote the original Twilio integration onto Telnyx, took over and finished a teammate's HVC pull request, and traced a CI break on main to its source.</span></li>
+        <li><b>Code review</b><span>I review teammates' search and CI pull requests. I rewrote the original Twilio integration onto Telnyx, took over and finished a teammate's HVC pull request, and traced a CI break on main to its source. My reviews also covered the warehouse's units-per-hour metric and a lock against duplicate return submits.</span></li>
       </ul>
     </div>
   </div>
@@ -307,6 +352,24 @@
         <p><b>Found:</b> With production SQL I traced about 90 sizes zeroed out by a 25% sale, plus 134 zero-priced active sizes across brands.</p>
         <p><b>Did:</b> I confirmed none of them could actually be bought, because all were out of stock, so the business could size the risk accurately.</p>
       </li>
+      <li class="incident reveal">
+        <div class="incident__head"><span class="sev sev--orange">Money</span><span class="incident__area">orders · courier COD</span></div>
+        <h3>Cash on delivery collected short</h3>
+        <p><b>Found:</b> The Shopify payment sync and the courier booking read the same order field in two different ways. On an order paid partly by gift card, PostEx was asked to collect PKR 2,040 instead of 3,140.</p>
+        <p><b>Did:</b> I rebuilt the timeline from production logs, got ops to correct the parcel before delivery, and wrote up the fixes.</p>
+      </li>
+      <li class="incident reveal">
+        <div class="incident__head"><span class="sev sev--orange">Money</span><span class="incident__area">returns · rewards</span></div>
+        <h3>Refunds that paid back nothing</h3>
+        <p><b>Found:</b> Returns on orders paid with reward points offered a refund to the card, but no card had been charged, so the customer got nothing back.</p>
+        <p><b>Did:</b> I opened a fix that limits those returns to a refund in points, the rule BNPL orders already followed.</p>
+      </li>
+      <li class="incident reveal">
+        <div class="incident__head"><span class="sev sev--lime">Bug</span><span class="incident__area">reviews · storefront</span></div>
+        <h3>Reviews rejected for a missing space</h3>
+        <p><b>Found:</b> A full stop with no space after it, as in "dress.Quality", looked like a website link to the spam check, so the review was blocked.</p>
+        <p><b>Did:</b> I fixed the check, shipped it to production, and drafted the reply for the customer.</p>
+      </li>
     </ol>
 
     <div class="cx reveal">
@@ -316,6 +379,10 @@
         <li><b>Wishlist won't reach the bag</b>It wouldn't reproduce and the logs were clean, so I diagnosed a stale session and gave the customer the steps to fix it.</li>
         <li><b>Warehouse rejected a seller's stock</b>The article was inactive at inbound, so the rejection was correct. I advised re-inbounding.</li>
         <li><b>1,106 stale returns</b>I built the CX export broken down by courier status: 1,006 never picked up, 70 at the warehouse, 25 cancelled.</li>
+        <li><b>Refunded, not cancelled</b>A closed return's item stayed fulfilled. The refund hit the SMS-fallback crash two hours before my fix reached production.</li>
+        <li><b>Add to bag did nothing</b>One product was Custom Size only, and another came back from the API with no sizes. Neither showed the shopper an error.</li>
+        <li><b>75 timeouts at once</b>One frozen Notify server held its requests until Cloud Run's 5-minute limit, so they all failed together. I also measured error rates and P90/P95 latency.</li>
+        <li><b>Seller listing timeouts</b>While watching a release, I spotted database timeouts for large sellers and showed they started before it.</li>
       </ul>
     </div>
   </div>
@@ -343,7 +410,8 @@
           <li>Rebuilt SMS provider routing, retired Twilio, and rolled out Telnyx through infrastructure as code</li>
           <li>Made Stripe disputes auto-cancel unshipped items, so chargebacks stop costing goods as well as money</li>
           <li>Opened laam.com to international phone login, with OTP over WhatsApp</li>
-          <li>Built the high-value-customer portal and the RBAC Permission Manager</li>
+          <li>Built creator payouts in the wallet service: withdrawals through Pocket Money or as reward points</li>
+          <li>Built the high-value-customer portal, the RBAC Permission Manager and International Shipment Advisory</li>
           <li>Closed a double-adjustment gap in Finance Ops and fixed a courier billing bug</li>
           <li>Took incidents and CX escalations: root-caused an outage, lost reward points, a bad account merge and stuck refunds</li>
           <li>Deployed through Cloud Build, Cloud Deploy and Cloud Run, with CI on GitHub Actions</li>
@@ -387,9 +455,9 @@
       <div class="skill reveal"><h3>Frontend & Mobile</h3><ul><li>Vue 3</li><li>Nuxt 3</li><li>React.js</li><li>Next.js</li><li>React Native</li><li>Pinia</li><li>TanStack Query / Table</li><li>VeeValidate</li><li>Zod</li><li>TypeBox</li><li>Tailwind CSS</li><li>Bootstrap</li><li>Radix Vue / Reka UI</li><li>Axios</li><li>hls.js</li></ul></div>
       <div class="skill reveal"><h3>Backend & DB</h3><ul><li>FastAPI (Pydantic)</li><li>Django</li><li>Flask</li><li>Node.js</li><li>Go (Gin)</li><li>SQLAlchemy / Alembic</li><li>Temporal</li><li>REST APIs</li><li>WebRTC</li><li>Multi-threading</li><li>PostgreSQL</li><li>MongoDB</li><li>Supabase</li><li>Elasticsearch</li><li>Redis</li><li>BigQuery</li><li>Apache APISIX</li></ul></div>
       <div class="skill reveal"><h3>DevOps & Cloud</h3><ul><li>GCP: Cloud Run, Cloud Build, Cloud Deploy, Artifact Registry, Pub/Sub, Cloud Scheduler, Secret Manager, Cloud Logging</li><li>Terraform / Infra as Code</li><li>Azure</li><li>Vercel</li><li>Render</li><li>Railway</li><li>Docker / Compose</li><li>Kubernetes</li><li>CI/CD (GitHub Actions)</li><li>Git / GitHub</li><li>Linux</li><li>Pants</li><li>uv</li><li>pnpm</li><li>SonarQube</li></ul></div>
-      <div class="skill reveal"><h3>Integrations</h3><ul><li>Statsig</li><li>Twilio</li><li>Telnyx</li><li>Unifonic</li><li>SendGrid</li><li>Stripe</li><li>WhatsApp OTP</li><li>TCS</li><li>Leopards</li><li>Sentry</li><li>Metabase</li><li>Google Tag (gtag.js)</li></ul></div>
+      <div class="skill reveal"><h3>Integrations</h3><ul><li>Statsig</li><li>Twilio</li><li>Telnyx</li><li>Unifonic</li><li>SendGrid</li><li>Stripe</li><li>WhatsApp OTP</li><li>Pocket Money</li><li>Shopify</li><li>PostEx</li><li>TCS</li><li>Leopards</li><li>Sentry</li><li>Metabase</li><li>Google Tag (gtag.js)</li></ul></div>
       <div class="skill reveal"><h3>Testing & Quality</h3><ul><li>Pytest</li><li>Vitest</li><li>Jest</li><li>Stryker</li><li>Testcontainers</li><li>Ruff · Mypy · ESLint · golangci-lint</li><li>Husky · commitlint</li><li>gitleaks</li><li>Diff-coverage gates</li></ul></div>
-      <div class="skill skill--wide reveal"><h3>Software Dev</h3><ul><li>System Design</li><li>Algorithm Design</li><li>API Development</li><li>Microservices</li><li>Event-Driven Architecture</li><li>Monorepos</li><li>DB Schema Design & Migrations</li><li>RBAC</li><li>Feature Flagging</li><li>Provider Routing / Registry Pattern</li><li>Audit Trails</li><li>App Security (JWT, Webhook Signatures)</li><li>Webhooks</li><li>Idempotency &amp; Retries</li><li>Data Backfills</li><li>Debugging</li><li>Incident Response / On-call</li><li>Root-Cause Analysis</li><li>Log Analysis &amp; Observability</li><li>Technical Docs &amp; Sequence Diagrams</li><li>PRD-to-Implementation</li><li>Agile / SDLC</li></ul></div>
+      <div class="skill skill--wide reveal"><h3>Software Dev</h3><ul><li>System Design</li><li>Algorithm Design</li><li>API Development</li><li>Microservices</li><li>Event-Driven Architecture</li><li>Monorepos</li><li>DB Schema Design & Migrations</li><li>RBAC</li><li>Feature Flagging</li><li>Provider Routing / Registry Pattern</li><li>Audit Trails</li><li>App Security (JWT, Webhook Signatures)</li><li>Webhooks</li><li>Idempotency &amp; Retries</li><li>Data Backfills</li><li>Wallets, Ledgers &amp; Payouts</li><li>FX / Currency Conversion</li><li>Stacked PRs</li><li>Debugging</li><li>Incident Response / On-call</li><li>Root-Cause Analysis</li><li>Log Analysis &amp; Observability</li><li>Technical Docs &amp; Sequence Diagrams</li><li>PRD-to-Implementation</li><li>Agile / SDLC</li></ul></div>
     </div>
   </div>
 </section>
