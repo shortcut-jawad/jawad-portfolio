@@ -6,9 +6,10 @@ Software Engineer at Octane, LAAM. LUMS BS CS '26, Minor in Mathematics.
 
 ## What's on it
 
-- **Selected work at LAAM:** Custom Size end to end, international SMS routing, Stripe chargeback auto-cancel, international phone login, high-value customer management, finance and seller trust, linking customer identity by phone, the RBAC Permission Manager, and search fixes
+- **Impact numbers:** merged PRs, commits, lines shipped, deploys, and production outcomes such as Custom Size order value
+- **Selected work at LAAM:** Custom Size end to end, Support Chat, creator payouts, international SMS routing, Stripe chargeback auto-cancel, international phone login, high-value customers and the reseller tier, finance and seller trust, payout reliability, seller operations, customer identity, the RBAC Permission Manager, and search fixes
 - **On call:** production incidents and CX escalations I root-caused and fixed
-- **Experience:** LAAM (part-time, then full-time) and four semesters as a LUMS TA
+- **Experience:** LAAM (part-time, then full-time) and four LUMS TA courses
 - **Skills, projects, education and a contact form** (the form submits to Formspree)
 
 ## Stack
