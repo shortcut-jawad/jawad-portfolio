@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const tick = (now) => {
             const p = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            el.textContent = `${Math.round(target * eased).toLocaleString('en-US')}${suffix}`;
             if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);

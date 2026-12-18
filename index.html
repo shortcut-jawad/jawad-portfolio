@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -33,10 +33,10 @@
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav__resume-mobile" href="Muhammad-Jawad-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a class="nav__resume-mobile" href="Muhammad-Jawad-Resume.pdf?v=4" target="_blank" rel="noopener">Resume ↗</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--ghost btn--sm" href="Muhammad-Jawad-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn btn--ghost btn--sm" href="Muhammad-Jawad-Resume.pdf?v=4" target="_blank" rel="noopener">Resume</a>
       <a class="btn btn--lime btn--sm" href="#contact">Let's talk</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
@@ -90,10 +90,16 @@
 <!-- ============ NUMBERS ============ -->
 <section class="numbers" aria-label="Impact in numbers">
   <div class="wrap numbers__grid">
-    <div class="stat"><b data-count="80" data-suffix="+">80+</b><span>pull requests merged to production at LAAM</span></div>
-    <div class="stat"><b data-count="600" data-suffix="+">600+</b><span>commits across 6 codebases</span></div>
-    <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>silent production defects caught and fixed along the way</span></div>
+    <div class="stat"><b data-count="120" data-suffix="+">120+</b><span>pull requests merged to production at LAAM</span></div>
+    <div class="stat"><b data-count="1300" data-suffix="+">1,300+</b><span>commits across 6 codebases</span></div>
+    <div class="stat"><b data-count="90" data-suffix="k+">90k+</b><span>lines merged, about two-thirds of them tests</span></div>
     <div class="stat"><b data-count="95" data-suffix="%+">95%+</b><span>diff coverage on every pull request</span></div>
+  </div>
+  <div class="wrap numbers__grid numbers__grid--impact">
+    <div class="stat"><b>Rs 13.8M</b><span>of Custom Size orders in the first six weeks, from 9 countries</span></div>
+    <div class="stat"><b data-count="440" data-suffix="+">440+</b><span>deploys I shipped across 39 service pipelines</span></div>
+    <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>silent production defects caught and fixed along the way</span></div>
+    <div class="stat"><b data-count="16" data-suffix=" min">16 min</b><span>median time to pick up an on-call ticket</span></div>
   </div>
 </section>
 
@@ -109,7 +115,7 @@
     <!-- Case study 1 -->
     <article class="case case--flagship reveal">
       <div class="case__meta">
-        <span class="chip chip--lime">Flagship · 14 tickets · live</span>
+        <span class="chip chip--lime">Flagship · 15 tickets · live since Oct 2026</span>
         <span class="case__num">A</span>
       </div>
       <div class="case__body">
@@ -118,7 +124,7 @@
         <div class="case__cols">
           <div>
             <h4>The problem</h4>
-            <p>Every custom-cut unit shared the same SKU and barcode as every other unit of that product. Two garments cut for two different people looked identical at the warehouse. The measurements themselves were also being dropped on the way to the order.</p>
+            <p>Every custom-cut unit shared the same SKU and barcode as every other unit of that product. Two garments cut for two different people looked identical at the warehouse. The measurements themselves were also being dropped on the way to the order. Over 7,000 products from 267 sellers already offered a custom cut, and every 90 days about 430 of those units were handled by hand over phone and WhatsApp.</p>
           </div>
           <div>
             <h4>What I built</h4>
@@ -127,11 +133,12 @@
               <li>Line-item attributes carried through the Go cart service and checkout onto the order</li>
               <li>A database-enforced, unique SKU and barcode for every individual garment</li>
               <li>Each garment registered with the warehouse system before fulfilment, linked to the pickup it leaves on, and recalled to its seller if it comes back</li>
-              <li>Admin availability settings behind a Statsig gate, plus a seller "offer Custom Size" option</li>
+              <li>Availability switched on per store and per seller, with a Statsig kill switch, plus a seller "offer Custom Size" option</li>
               <li>A seller measurements panel, a printable label, and audited corrections</li>
               <li>A "Needs your attention" homepage row and a listing tag for sellers</li>
               <li>Measurement fields that follow each product's own size chart, and a way for sellers to enter measurements on orders that arrived without them, such as Shopify orders</li>
-              <li>Custom Size switched on per store, Custom Size-only products kept off LAAM and out of AI auto-approval, and a count of each product's Custom Size orders for sellers</li>
+              <li>Custom Size-only products kept off LAAM and out of AI auto-approval (811 dead listings retired), and a count of each product's Custom Size orders for sellers</li>
+              <li>One-click conversion of an already-ordered item into a Custom Size garment, in about 3 seconds and with no cancel or refund, including Shopify orders</li>
             </ul>
           </div>
         </div>
@@ -146,8 +153,51 @@
         </ol>
 
         <div class="case__foot">
-          <p class="impact"><i class="fas fa-bolt"></i> Built across 14 tickets and 33 pull requests in 4 repos, including the warehouse integration, and caught and fixed <b>8 silent defects</b> on the way.</p>
+          <p class="impact"><i class="fas fa-bolt"></i> In its first six weeks: <b>454 orders, 538 made-to-measure garments and PKR 13.8M</b> in order value, shipped to <b>9 countries</b> (about a fifth of them international). 532 of 541 garments were registered with the warehouse with zero errors, and launch day had zero server errors. Built across 15 tickets and 37 pull requests in 4 repos, and I caught and fixed <b>8 silent defects</b> on the way.</p>
           <ul class="tags"><li>Nuxt 3</li><li>Go · Gin</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li><li>Statsig</li><li>Vitest</li><li>Pytest</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case study: Support Chat -->
+    <article class="case case--flagship reveal">
+      <div class="case__meta">
+        <span class="chip chip--lime">Epic lead · 20 pull requests · in rollout</span>
+        <span class="case__num">B</span>
+      </div>
+      <div class="case__body">
+        <h3 class="case__title">Support Chat, built in-house</h3>
+        <p class="case__lede">LAAM's customer support ran on a third-party chat widget that couldn't see orders and whose bot had stopped resolving anything. I led the replacement: I wrote the PRD and the engineering design, built it across five repos, and ran the testing.</p>
+        <div class="case__cols">
+          <div>
+            <h4>The problem</h4>
+            <p>About <b>61,000 chats a month</b> (around 2,000 a day) landed on a team of about 9 agents. The average first reply took <b>83 minutes</b>, satisfaction sat at 62%, and the bot handled <b>0%</b> of conversations. Agents had to look up every order by hand in another tool.</p>
+          </div>
+          <div>
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li>A new Go conversations service with its own database (17 tables), an outbox for reliable events and an append-only audit trail</li>
+              <li>Live messages over server-sent events through the cart and search gateway, designed for under 1 second at p95</li>
+              <li>A support pick list and conversation screens in the admin app, with the customer's orders beside the chat</li>
+              <li>Buyer chat inside the React Native app</li>
+              <li>Infrastructure as code for the new service, and a Statsig rollout at 10%, 50% and 100% against a holdout</li>
+              <li>Sized for 10x today's volume, about 20,000 chats a day</li>
+            </ul>
+          </div>
+        </div>
+
+        <ol class="flow" aria-label="Support Chat flow">
+          <li><b>App / Web</b><span>buyer chat</span></li>
+          <li><b>Gateway</b><span>SSE</span></li>
+          <li><b>Conversations</b><span>Go service</span></li>
+          <li><b>Outbox</b><span>events · audit</span></li>
+          <li><b>Pick list</b><span>support agents</span></li>
+          <li><b>Reply</b><span>with order context</span></li>
+        </ol>
+
+        <div class="case__foot">
+          <p class="impact"><i class="fas fa-bolt"></i> <b>20 pull requests across 5 repos, 348 automated tests</b>. In the end-to-end test run, 215 of 222 cases passed and none failed (the other 7 needed production-only services), and I fixed the 5 defects it surfaced. The goal is a median first reply under <b>5 minutes</b>, down from 83.</p>
+          <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>SSE</li><li>Nuxt 3</li><li>React Native</li><li>FastAPI</li><li>Statsig</li><li>Infra as code</li></ul>
         </div>
       </div>
     </article>
@@ -155,7 +205,7 @@
     <div class="case-grid">
       <!-- Case study B -->
       <article class="case case--outline reveal">
-        <div class="case__meta"><span class="chip chip--lime">Payments · Payouts</span><span class="case__num">B</span></div>
+        <div class="case__meta"><span class="chip chip--lime">Payments · Payouts</span><span class="case__num">C</span></div>
         <h3 class="case__title">Paying creators, not just sellers</h3>
         <p>LAAM's affiliate creators earned commission but had no way to withdraw it. I built the payout path in Zariya, the wallet service: creators withdraw their earnings to a bank account through Pocket Money, or take them as LAAM reward points.</p>
         <ol class="flow flow--mini">
@@ -166,16 +216,18 @@
           <li>A Pocket Money API client and payout adapter. The rate comes through the pricing service, so a withdrawal converts at one rate end to end</li>
           <li>Withdrawal as reward points, behind an off-by-default switch, only to the creator's own account, and safe to resend</li>
           <li>Fixed a wallet-lock bug that could let <b>one balance be spent twice</b></li>
-          <li>Split one large pull request into a stack of 6 reviewable ones, ordered for merge</li>
+          <li>Pays creators in 2 countries: PKR over IBFT in Pakistan and USD over ACH in the US, and a creator who withdraws PKR 5,000 receives exactly PKR 5,000</li>
+          <li>The shared credit endpoint handled <b>5,274 wallet credits</b> in its first 30 days</li>
+          <li>Delivered as 18 merged pull requests, including one large change split into a stack of 6 reviewable ones</li>
         </ul>
         <ul class="tags"><li>Python</li><li>FastAPI</li><li>Pocket Money</li><li>PostgreSQL</li><li>Alembic</li><li>Infra as code</li><li>Pytest</li></ul>
       </article>
 
       <!-- Case study C -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--orange">Messaging infra</span><span class="case__num">C</span></div>
+        <div class="case__meta"><span class="chip chip--orange">Messaging infra</span><span class="case__num">D</span></div>
         <h3 class="case__title">International SMS routing</h3>
-        <p>I rebuilt how the Notify service picks an SMS provider. It now routes by destination country: Pakistani numbers stay on local providers and everything else goes to Telnyx. Each brand gets its own profile and sender, and Twilio was retired across both services.</p>
+        <p>I rebuilt how the Notify service picks an SMS provider. It now routes by destination country: Pakistani numbers stay on local providers and everything else goes to Telnyx. Each brand gets its own profile and sender, and Twilio was retired across both services. Before this, every country fell back to a Pakistan-only provider, so international texts failed silently. Notify now serves about <b>1.4M requests a day</b>.</p>
         <ol class="flow flow--mini">
           <li><b>Number</b></li><li><b>E.164</b></li><li><b>Region</b></li><li><b>Provider</b></li><li><b>Signed callback</b></li>
         </ol>
@@ -191,7 +243,7 @@
 
       <!-- Case study C -->
       <article class="case case--cream reveal">
-        <div class="case__meta"><span class="chip chip--ink">Payments · Stripe</span><span class="case__num">D</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Payments · Stripe</span><span class="case__num">E</span></div>
         <h3 class="case__title">Chargebacks that stop the bleeding</h3>
         <p>When a card dispute came in, the items kept moving through fulfilment, so LAAM could ship a garment <b>and</b> lose the money. Now the payments service forwards each dispute's status and whether the full charge was pulled, and the orders service cancels whatever hasn't shipped.</p>
         <ol class="flow flow--mini">
@@ -202,53 +254,56 @@
           <li>The cancel is idempotent and retries if the warehouse system fails, so redelivered webhooks are safe</li>
           <li>Tested inquiry, partial, full and redelivered disputes on staging</li>
           <li>A chargeback tag on the seller order page, and an admin-only one on the v2 order page</li>
+          <li>Processed <b>101 disputes</b> in its first 30 days, replacing a manual hunt-and-cancel by staff. The orders service's error rate held steady after release</li>
         </ul>
         <ul class="tags"><li>Stripe</li><li>FastAPI</li><li>Pub/Sub</li><li>PostgreSQL</li><li>Nuxt 3</li></ul>
       </article>
 
       <!-- Case study D -->
       <article class="case case--lime reveal">
-        <div class="case__meta"><span class="chip chip--ink">Auth · Growth</span><span class="case__num">E</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Auth · Growth</span><span class="case__num">F</span></div>
         <h3 class="case__title">Log in from anywhere</h3>
         <p>laam.com only accepted Pakistani phone numbers. I added international phone login with the country pre-selected from the visitor's IP. Non-PK numbers get their OTP over WhatsApp, which matches the app.</p>
         <ul class="ticks">
           <li>Fixed <b>29 countries</b> whose composite dial codes rejected every valid number</li>
-          <li>Wrote the SQL for the international login and sign-up funnel</li>
+          <li>Wrote the SQL for the international login and sign-up funnel. On day one, <b>13 international customers</b> signed in and 3 of them placed orders</li>
+          <li>Went from spec to production in about 2 days, behind a kill switch</li>
         </ul>
         <ul class="tags"><li>Nuxt 3</li><li>VeeValidate</li><li>WhatsApp</li><li>SQL</li></ul>
       </article>
 
       <!-- Case study E -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--lime">Customers · Analytics</span><span class="case__num">F</span></div>
+        <div class="case__meta"><span class="chip chip--lime">Customers · Analytics</span><span class="case__num">G</span></div>
         <h3 class="case__title">High-value customer management</h3>
-        <p>I built the seller-app portal for LAAM's high-value customers. Staff can add customers by email or phone under a new <code>hvc:create</code> permission. The page has summary cards, Net Sales computed by the same rules as Analytics, date presets, CSV export and remove. When the business team questioned the totals, I reconciled them against Metabase.</p>
+        <p>I built the seller-app portal for LAAM's high-value customers. Staff can add customers by email or phone under a new <code>hvc:create</code> permission. The page has summary cards, Net Sales computed by the same rules as Analytics, date presets, CSV export and remove. When the business team questioned the totals, I reconciled them against Metabase. It went live 7 days after the ticket, replaced an old internal tool, and now underpins a programme of <b>5,900+ reseller customers</b>.</p>
         <ul class="tags"><li>Vue 3</li><li>FastAPI</li><li>RBAC</li><li>PostgreSQL</li><li>CSV</li></ul>
       </article>
 
       <!-- Case study F -->
       <article class="case case--cream reveal">
-        <div class="case__meta"><span class="chip chip--ink">Finance & seller trust</span><span class="case__num">G</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Finance & seller trust</span><span class="case__num">H</span></div>
         <h3 class="case__title">Money that adds up</h3>
         <p>Finance Ops couldn't search adjustments by order number, and nothing showed that an item had already been adjusted, so double adjustments slipped through. I closed that gap on both the frontend and the quaestor service.</p>
         <ul class="ticks">
           <li>Removed an unreliable tax-status indicator that misled sellers on their ledger</li>
-          <li>Added TCS and Leopards as bring-your-own-courier options, and fixed a bug <b>billing shipments to the company's own courier account</b></li>
+          <li>Added TCS and Leopards as bring-your-own-courier options (4 couriers became 6), and fixed a bug <b>billing shipments to the company's own courier account</b></li>
+          <li>My first ticket, in production within 2 days. The service now handles about 1,000 adjustment requests a month</li>
         </ul>
         <ul class="tags"><li>Nuxt 3</li><li>TanStack Query</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li></ul>
       </article>
 
       <!-- Case study G -->
       <article class="case case--outline reveal">
-        <div class="case__meta"><span class="chip chip--orange">Customer identity</span><span class="case__num">H</span></div>
+        <div class="case__meta"><span class="chip chip--orange">Customer identity</span><span class="case__num">I</span></div>
         <h3 class="case__title">No orphaned orders</h3>
-        <p>Orders placed without an email never showed up on the customer's profile. I linked them by a normalised phone number, picked the right address per order, failed closed when a phone number wasn't usable, and added a phone-only lookup for guest orders.</p>
+        <p>Orders placed without an email never showed up on the customer's profile. I linked them by a normalised phone number, picked the right address per order, failed closed when a phone number wasn't usable, and added a phone-only lookup for guest orders. The matcher handles about 6 different ways the same number gets written, and I raised the privacy follow-up for shared numbers myself.</p>
         <ul class="tags"><li>Python</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>Pytest</li></ul>
       </article>
 
       <!-- Case study H -->
       <article class="case case--lime reveal">
-        <div class="case__meta"><span class="chip chip--ink">Access control</span><span class="case__num">I</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Access control</span><span class="case__num">J</span></div>
         <h3 class="case__title">Permission Manager (RBAC)</h3>
         <p>I built an admin screen for managing permission groups and roles, including which roles sellers are allowed to grant. On the backend I added the RBAC permission, a migration that backfills it for existing roles, and the gateway route that serves it. I also wrote the product doc and sequence diagrams for sign-off.</p>
         <ul class="tags"><li>Vue 3</li><li>Pinia</li><li>FastAPI</li><li>Alembic</li><li>Apache APISIX</li></ul>
@@ -256,7 +311,7 @@
 
       <!-- Case study I -->
       <article class="case case--dark reveal">
-        <div class="case__meta"><span class="chip chip--lime">Search</span><span class="case__num">J</span></div>
+        <div class="case__meta"><span class="chip chip--lime">Search</span><span class="case__num">K</span></div>
         <h3 class="case__title">Search you can trust</h3>
         <p>Price sorting counted variants that were already sold out, so "lowest price" wasn't always a price anyone could buy at. I traced it to the Elasticsearch pricing, and in the Go search service I kept sold-out items in price order at the end of the results.</p>
         <ul class="tags"><li>Go</li><li>Elasticsearch</li><li>Nuxt 3</li></ul>
@@ -264,27 +319,68 @@
 
       <!-- Case study K -->
       <article class="case case--cream reveal">
-        <div class="case__meta"><span class="chip chip--ink">Customer comms</span><span class="case__num">K</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Customer comms</span><span class="case__num">L</span></div>
         <h3 class="case__title">International Shipment Advisory</h3>
         <p>Support had no way to warn international customers about their parcels in one go. Now an agent picks parcels on the admin order page and LAAM emails each customer about <b>their own shipment</b>.</p>
         <ul class="ticks">
           <li>Gated behind its own permission, granted to each support agent</li>
           <li>Shipped with the proposal doc and a flow diagram for sign-off</li>
+          <li>Replaced a manual process spread across 4 tools (a WhatsApp group, a Google Sheet, a portal lookup and hand-written emails). <b>93 advisories</b> went out in the first weeks</li>
         </ul>
         <ul class="tags"><li>Nuxt 3</li><li>FastAPI</li><li>RBAC</li><li>Email</li></ul>
       </article>
 
       <!-- Case study L -->
       <article class="case case--lime reveal">
-        <div class="case__meta"><span class="chip chip--ink">Catalogue · Search</span><span class="case__num">L</span></div>
+        <div class="case__meta"><span class="chip chip--ink">Catalogue · Search</span><span class="case__num">M</span></div>
         <h3 class="case__title">No sold-out products on listings</h3>
         <p>Out-of-stock products kept turning up in random spots on LAAM's listing pages, because saving a product didn't recalculate whether it could still be sold. I fixed the product and rule saves, then rewrote the stock fields for every LAAM product.</p>
         <ul class="ticks">
           <li>Re-resolved <b>404,616 products</b> in Elasticsearch in 18 minutes, with 0 failures</li>
           <li>A parity check on the two stock fields went from 3 mismatches to 1</li>
+          <li>Found the culprit on a Sev-0 by walking <b>1,222 listing slots</b> in production, 1 hour 18 minutes after the ticket came in</li>
           <li>Caught and fixed a startup crash the change caused in the shared-library images</li>
         </ul>
         <ul class="tags"><li>Python</li><li>Elasticsearch</li><li>PostgreSQL</li><li>Pants</li></ul>
+      </article>
+
+      <!-- Case study M -->
+      <article class="case case--outline reveal">
+        <div class="case__meta"><span class="chip chip--orange">Pricing · Customers</span><span class="case__num">N</span></div>
+        <h3 class="case__title">A reseller tier that's fair to sellers</h3>
+        <p>Corporate and employee buyers were getting a discount that sellers paid for, and a banner promised buyers an extra 12% they weren't actually getting. I built a separate reseller tier so only real resellers get the seller-funded discount, gated across six services.</p>
+        <ul class="ticks">
+          <li>A bulk tier-move tool that is a dry run by default, audited, and moves up to 1,000 buyers per call. It moved <b>about 1,300 buyers</b> in production</li>
+          <li>The false "+12% extra" badge removed from pricing and search for buyers who don't get it</li>
+          <li>WhatsApp messages to buyers when their reseller request is accepted or rejected, across <b>5,900+ reseller customers</b></li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Go</li><li>Nuxt 3</li><li>WhatsApp</li></ul>
+      </article>
+
+      <!-- Case study N -->
+      <article class="case case--dark reveal">
+        <div class="case__meta"><span class="chip chip--lime">Payments · Security</span><span class="case__num">O</span></div>
+        <h3 class="case__title">Payouts that don't fail quietly</h3>
+        <p>Over a quarter of Payoneer's callbacks to LAAM were coming back as server errors for sellers on shared accounts. I fixed the handling, and failures went from <b>3,678 in three weeks to zero</b>.</p>
+        <ul class="ticks">
+          <li>Service-to-service authentication on the reward-points routes. Before, any internal workload could grant or revoke points for any account</li>
+          <li>Ambiguous reward payouts now settle automatically, with no double pay and no lost reserve, replacing a manual lookup</li>
+          <li>A second USD payout rail through Brex, built to mirror Payoneer and ready behind a switch</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Payoneer</li><li>Brex</li><li>Google ID tokens</li></ul>
+      </article>
+
+      <!-- Case study O -->
+      <article class="case case--cream reveal">
+        <div class="case__meta"><span class="chip chip--ink">Seller operations</span><span class="case__num">P</span></div>
+        <h3 class="case__title">Keeping sellers on schedule</h3>
+        <p>Using the production replica, I found <b>5,827 items on 4,949 open orders</b> from 54 sellers that were more than 90 days past their handover date. I built the reminders and the clean-up to deal with them.</p>
+        <ul class="ticks">
+          <li>Seller emails at 15, 30, 45 and 60 days late, then auto-cancel at 60, rolled out off, then in shadow mode, then on</li>
+          <li>A one-click notice from the admin app to every seller with long-overdue items</li>
+          <li>Editable delivery dates for brand sellers on the order page, and the seller team limit raised from 15 to 25 in about 4 hours</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Cloud Scheduler</li><li>Pub/Sub</li><li>Nuxt 3</li><li>Email</li></ul>
       </article>
     </div>
 
@@ -295,12 +391,15 @@
         <li><b>Coupons & promotions</b><span>Expired-coupon messaging at checkout, product coupon ledgers, price ranges, and one coupon form shared by create and edit.</span></li>
         <li><b>Warehouse allocation</b><span>Stock allocation re-evaluated when an order changes, channel rules validated when they're written, and tag rules matched against both vocabularies.</span></li>
         <li><b>Storefront polish</b><span>The express-shipping estimate restored on Octane product pages, nav alignment for brand stores, and Sentry no longer raising an alarm whenever an ad blocker stops gtag.js.</span></li>
-        <li><b>Returns, reopened</b><span>Support can reopen a closed return request, and there's a new Reopened Requests tab. I caught the missing gateway route before release, which would otherwise have shipped as a 404. International returns are now labelled as issue reports on web, in the app and in email.</span></li>
-        <li><b>Bulk Ready to Ship</b><span>Sellers can switch Ready to Ship on or off for many products at once, behind a permission check, with sell-ahead cleared. A staging run caught a form-schema bug that the mocked unit tests had hidden.</span></li>
+        <li><b>Returns, reopened</b><span>Support can reopen a closed return request, and there's a new Reopened Requests tab. I caught the missing gateway route before release, which would otherwise have shipped as a 404. Support reopened 396 requests in its first 30 days, from spec to production in about 2 days. International returns are now labelled as issue reports on web, in the app and in email.</span></li>
+        <li><b>Bulk Ready to Ship</b><span>Sellers can switch Ready to Ship on or off for many products at once, behind a permission check, with sell-ahead cleared. It also closed a hole that let any product editor change a seller's type through the API. A staging run caught a form-schema bug that the mocked unit tests had hidden.</span></li>
         <li><b>Platform hygiene</b><span>Security headers, a CMS cache-key fix, a fix for video-player stalls, and a Docker image-packaging check that runs under Pants.</span></li>
         <li><b>Seller ledger</b><span>A cleaner Payout view for sellers, with the misleading status removed.</span></li>
-        <li><b>Infrastructure &amp; releases</b><span>Config and secrets for Notify and Custom Size in the infrastructure-as-code repo, branch deploys to staging, and post-deploy checks against production logs.</span></li>
-        <li><b>Code review</b><span>I review teammates' search and CI pull requests. I rewrote the original Twilio integration onto Telnyx, took over and finished a teammate's HVC pull request, and traced a CI break on main to its source. My reviews also covered the warehouse's units-per-hour metric and a lock against duplicate return submits.</span></li>
+        <li><b>Infrastructure &amp; releases</b><span>Config and secrets for Notify, Custom Size and Support Chat in the infrastructure-as-code repo, 440+ deploys across 39 service pipelines (about 150 of them to production), and post-deploy checks against production logs.</span></li>
+        <li><b>Ad tracking</b><span>Buy Now on brand storefronts sent Meta no add-to-cart or checkout events, and checkout reported an empty basket. Fixed and live 5.5 hours after the report.</span></li>
+        <li><b>Refunds that close the return</b><span>Refunding an item from the order page left its return request open, which is what later jammed returns in "Accepted". The return item is now marked refunded at the same time, so the two records can't drift apart.</span></li>
+        <li><b>Product descriptions</b><span>Bulleted lists in product descriptions were stripped on product pages, so a 16-point size and fabric list read as one paragraph. Fixed and live under 3 hours after the report.</span></li>
+        <li><b>Code review</b><span>I reviewed 18 pull requests for 9 engineers across 5 repos, including a double-withdrawal-on-retry risk I caught in a teammate's creator withdrawals. I rewrote the original Twilio integration onto Telnyx, took over and finished a teammate's HVC pull request, and traced a CI break on main to its source. My reviews also covered the warehouse's units-per-hour metric and a lock against duplicate return submits.</span></li>
       </ul>
     </div>
   </div>
@@ -326,7 +425,7 @@
         <div class="incident__head"><span class="sev sev--orange">Money</span><span class="incident__area">rewards · returns</span></div>
         <h3>Reward points that never came back</h3>
         <p><b>Found:</b> There were two separate bugs. An SMS fallback crashed on orders with no email, which left 38 of 413 units stuck. A Pub/Sub message was also published before its transaction committed, which silently missed 119 of 2,424 units.</p>
-        <p><b>Did:</b> I fixed both and added an end-to-end test that reproduces the production failure.</p>
+        <p><b>Did:</b> I fixed both, traced the <b>22,936 points</b> owed to the affected customers, and added an end-to-end test that reproduces the production failure.</p>
       </li>
       <li class="incident reveal">
         <div class="incident__head"><span class="sev sev--orange">Identity</span><span class="incident__area">sign-up · account merge</span></div>
@@ -338,7 +437,7 @@
         <div class="incident__head"><span class="sev sev--orange">Money</span><span class="incident__area">returns · refunds</span></div>
         <h3>Returns stuck in "Accepted"</h3>
         <p><b>Found:</b> When another item in the same return had already been refunded, accepting the last item hit a refund error after the status was saved. After that, every retry failed.</p>
-        <p><b>Did:</b> I wrote up the bug and made Accept atomic, so it can no longer double-refund.</p>
+        <p><b>Did:</b> I wrote up the bug and made Accept atomic, so it can no longer double-refund. After release: 45 accepts and rejects and 347 cancellation messages, with zero failures.</p>
       </li>
       <li class="incident reveal">
         <div class="incident__head"><span class="sev sev--lime">Search</span><span class="incident__area">search · Go + Nuxt</span></div>
@@ -367,8 +466,14 @@
       <li class="incident reveal">
         <div class="incident__head"><span class="sev sev--lime">Bug</span><span class="incident__area">reviews · storefront</span></div>
         <h3>Reviews rejected for a missing space</h3>
-        <p><b>Found:</b> A full stop with no space after it, as in "dress.Quality", looked like a website link to the spam check, so the review was blocked.</p>
-        <p><b>Did:</b> I fixed the check, shipped it to production, and drafted the reply for the customer.</p>
+        <p><b>Found:</b> A full stop with no space after it, as in "dress.Quality", looked like a website link to the spam check. It had been blocking <b>10 to 180 reviews a day</b> for two weeks.</p>
+        <p><b>Did:</b> I fixed the check, shipped it to production within a day, and drafted the reply for the customer.</p>
+      </li>
+      <li class="incident reveal">
+        <div class="incident__head"><span class="sev sev--orange">Money</span><span class="incident__area">returns · rewards</span></div>
+        <h3>958,226 reward points never returned</h3>
+        <p><b>Found:</b> When support refunded a return to the customer's card, the reward points spent on that item were never given back. Production SQL put it at <b>2,102 items on 1,232 orders</b> since May.</p>
+        <p><b>Did:</b> I sized it, wrote the fix and designed the backfill, so the business could decide how to make customers whole.</p>
       </li>
     </ol>
 
@@ -382,7 +487,9 @@
         <li><b>Refunded, not cancelled</b>A closed return's item stayed fulfilled. The refund hit the SMS-fallback crash two hours before my fix reached production.</li>
         <li><b>Add to bag did nothing</b>One product was Custom Size only, and another came back from the API with no sizes. Neither showed the shopper an error.</li>
         <li><b>75 timeouts at once</b>One frozen Notify server held its requests until Cloud Run's 5-minute limit, so they all failed together. I also measured error rates and P90/P95 latency.</li>
-        <li><b>Seller listing timeouts</b>While watching a release, I spotted database timeouts for large sellers and showed they started before it.</li>
+        <li><b>Seller listing timeouts</b>While watching a release, I spotted database timeouts for large sellers and showed they started before it, using query plans on a seller with 300,000+ orders.</li>
+        <li><b>Brand rating 1.0 vs 3.9</b>Search showed a brand at 1.0 while its own page said 3.9. Fixed across the Go service and all three storefronts.</li>
+        <li><b>Returns audit for finance</b>Checked 397 closed returns before correcting refund data: 346 safe, 7 already refunded, 44 sent for review, signed off by finance.</li>
       </ul>
     </div>
   </div>
@@ -406,22 +513,24 @@
         <h3 class="job__title">Software Engineer <span>@ Octane, LAAM</span></h3>
         <p class="job__desc">I work across a microservices e-commerce platform deployed on Google Cloud: the Nuxt storefront and seller, finance and admin apps, FastAPI services, a Go cart service and the React Native app. I own features from the PRD to production, and I keep each pull request scoped to one service and backed by tests.</p>
         <ul class="ticks ticks--cols">
-          <li>Built the Custom Size epic end to end, from the PRD to the storefront, cart, orders, warehouse and seller app</li>
+          <li>Built the Custom Size epic end to end, from the PRD to the storefront, cart, orders, warehouse and seller app: PKR 13.8M of orders from 9 countries in its first six weeks</li>
+          <li>Led Support Chat, an in-house replacement for a third-party chat handling about 61,000 chats a month: PRD, design, a new Go service and 20 pull requests across 5 repos</li>
           <li>Rebuilt SMS provider routing, retired Twilio, and rolled out Telnyx through infrastructure as code</li>
-          <li>Made Stripe disputes auto-cancel unshipped items, so chargebacks stop costing goods as well as money</li>
+          <li>Made Stripe disputes auto-cancel unshipped items, so chargebacks stop costing goods as well as money (101 disputes processed in the first 30 days)</li>
           <li>Opened laam.com to international phone login, with OTP over WhatsApp</li>
-          <li>Built creator payouts in the wallet service: withdrawals through Pocket Money or as reward points</li>
+          <li>Built creator payouts in the wallet service: withdrawals through Pocket Money or as reward points, in PKR and USD</li>
+          <li>Fixed Payoneer payout callbacks (3,678 failures to zero) and built a reseller pricing tier that moved about 1,300 buyers</li>
           <li>Built the high-value-customer portal, the RBAC Permission Manager and International Shipment Advisory</li>
           <li>Closed a double-adjustment gap in Finance Ops and fixed a courier billing bug</li>
           <li>Took incidents and CX escalations: root-caused an outage, lost reward points, a bad account merge and stuck refunds</li>
-          <li>Deployed through Cloud Build, Cloud Deploy and Cloud Run, with CI on GitHub Actions</li>
+          <li>120+ merged pull requests and 440+ deploys through Cloud Build, Cloud Deploy and Cloud Run, with CI on GitHub Actions</li>
         </ul>
       </article>
 
       <article class="job reveal">
         <div class="job__when">Sep 2023 – Feb 2026</div>
         <h3 class="job__title">Teaching Assistant <span>@ LUMS</span></h3>
-        <p class="job__desc">I was a TA for 4 courses: Calculus I, Linear Algebra and Probability (twice). Each supported a cohort of about 180 students. I led weekly tutorials for 40+ students, designed and graded quizzes, invigilated exams, and answered queries on Slack, Piazza and in office hours.</p>
+        <p class="job__desc">I was a TA for 4 courses: Calculus I, Linear Algebra and Probability (twice, once as Head TA). Each supported a cohort of about 180 students. I led weekly tutorials for 40+ students, designed and graded quizzes, invigilated exams, and answered queries on Slack, Piazza and in office hours.</p>
       </article>
     </div>
   </div>
@@ -436,8 +545,8 @@
     </header>
     <div class="principles">
       <div class="principle reveal"><span class="principle__n">01</span><h3>Root cause first</h3><p>I find out why something broke before I touch it. That habit is how the silent defects surfaced: a courier bill going to the wrong account, SMS messages vanishing for local number formats, and a Pub/Sub message racing its own transaction.</p></div>
-      <div class="principle reveal"><span class="principle__n">02</span><h3>Tests are the spec</h3><p>Every pull request clears a 95%+ diff-coverage gate. I use Pytest, Vitest, Jest and Testcontainers, and mutation-test with Stryker.</p></div>
-      <div class="principle reveal"><span class="principle__n">03</span><h3>Small, scoped PRs</h3><p>One service per pull request, migrations that are safe to backfill, and rollouts behind feature flags.</p></div>
+      <div class="principle reveal"><span class="principle__n">02</span><h3>Tests are the spec</h3><p>Every pull request clears a 95%+ diff-coverage gate, and about two-thirds of the lines I've merged are tests. I use Pytest, Vitest, Jest and Testcontainers, and mutation-test with Stryker.</p></div>
+      <div class="principle reveal"><span class="principle__n">03</span><h3>Small, scoped PRs</h3><p>One service per pull request, migrations that are safe to backfill, and rollouts behind feature flags. I turned 737 review comments into a checklist I run before every PR, and reviewers' comments per frontend PR fell from 7 to about 1.</p></div>
       <div class="principle reveal"><span class="principle__n">04</span><h3>PRD to production</h3><p>I turn a product spec into tickets, map each one to the right repo and file, and then ship it all the way through.</p></div>
     </div>
   </div>
@@ -488,6 +597,14 @@
       </article>
 
       <article class="project reveal">
+        <div class="project__top"><span class="chip chip--lime">Full stack · Personal</span><span class="project__date">Dec 2026</span></div>
+        <h3>Ajaia Docs</h3>
+        <p>A shared document editor with rich text, owner, editor and viewer sharing, and .txt, .md and .docx import. Every save carries a version, so a stale save gets a conflict prompt instead of overwriting someone's work, and other people's edits appear within about 4 seconds. All permission rules are enforced in one server module, covered by 17 API tests.</p>
+        <ul class="tags"><li>React</li><li>TipTap</li><li>Express</li><li>SQLite</li><li>Vitest</li><li>Docker</li></ul>
+        <div class="project__links"><a href="https://ajaia-docs-zku1.onrender.com" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/shortcut-jawad/ajaia-docs" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+      <article class="project reveal">
         <div class="project__top"><span class="chip chip--lime">Health · LUMS</span><span class="project__date">Sep – Dec 2025</span></div>
         <h3>Serenely</h3>
         <p>A mental wellness platform with an AI chatbot therapist (text and voice), anonymous peer forums and a map of licensed therapists nearby. It has role-based access control, anonymised storage and Selenium-tested flows.</p>
@@ -528,7 +645,7 @@
     <div class="about__copy reveal">
       <p class="kicker">07 / About</p>
       <h2 class="section__title">Maths brain, <span class="u-lime">product hands</span>.</h2>
-      <p>I studied Computer Science at LUMS with a Minor in Mathematics, and I spent four semesters teaching calculus, linear algebra and probability to about 180 students at a time. I started at LAAM part-time in my final year and moved to full-time in June 2026.</p>
+      <p>I studied Computer Science at LUMS with a Minor in Mathematics, graduating with a 3.82 CGPA, on the Dean's Honour List and a full merit scholarship. I taught calculus, linear algebra and probability as a TA in 4 courses, including one as Head TA, to about 180 students at a time. I started at LAAM part-time in my final year and moved to full-time in June 2026.</p>
       <p>What I enjoy most is taking a feature nobody has fully mapped yet, finding every place it touches, and getting it to production without surprises.</p>
     </div>
     <div class="edu reveal">
@@ -578,6 +695,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

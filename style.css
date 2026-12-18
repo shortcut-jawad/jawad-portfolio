@@ -143,6 +143,8 @@ p { margin: 0 0 1em; }
 .stat b { display: block; font-family: var(--f-display); font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 10px; }
 .stat:nth-child(odd) b { color: var(--ink); }
 .stat:nth-child(even) b { color: var(--orange); }
+.numbers__grid--impact { margin-top: 44px; padding-top: 40px; border-top: 2px solid var(--ink); }
+.numbers__grid--impact .stat b { font-size: clamp(34px, 4vw, 56px); white-space: nowrap; }
 .stat span { font-size: 15px; line-height: 1.4; display: block; max-width: 22ch; color: #3a3833; }
 
 /* ---------- Sections ---------- */
